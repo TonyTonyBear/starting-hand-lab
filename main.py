@@ -1,3 +1,5 @@
+import tomllib
+
 def main():
 
     cards: list[str] = []
@@ -21,4 +23,25 @@ def main():
     print(f"====================")
     print(f"Cards have been loaded. Total in deck: {len(cards)}")
 
+    # Loading tag file
+    card_tags = None
+    with open("test_card_tags.toml", "rb") as file:
+        card_tags_file = tomllib.load(file)
+        card_tags = card_tags_file["tags"]
+
+    land_counter: int = 0
+
+    for tag in card_tags:
+        print(f"Card Name: {tag} Tags:{card_tags[tag]}")
+
+        if "land" in card_tags[tag]:
+            land_counter += 1
+        #print(f"Card {tag.key} tagged with {tag.value}")
+
+    print(f"====================")
+    print(f"Land Count: {land_counter}")
+        
+
 main()
+
+# TODO: Populate card_tags.toml and do a file-read test.
