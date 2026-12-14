@@ -44,4 +44,7 @@ def main():
 
 main()
 
-# TODO: Populate card_tags.toml and do a file-read test.
+# TODO: Add support for tagging untagged cards.
+# TODO: Add support for generating a new tag file if one doesn't exist.
+# TODO: Add logic that will remove the commander from the loaded deck.
+# TODO: Do a refactoring pass that will put things into functions.
