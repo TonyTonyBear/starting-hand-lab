@@ -118,9 +118,6 @@ def main():
 
 main()
 
-# MAIN TODO READ THIS FIRST: I'm getting bogged down by the IO edge cases. I need to get the actual hand evaluation working first.
-# That is the most important thing here, and will motivate me the most when I'm working on it.
-
 # TODO: Finish tagging the card tags file.
 # TODO: Set up multiple rules.
 # TODO: Add support for comma-separated tags that are inputted.
