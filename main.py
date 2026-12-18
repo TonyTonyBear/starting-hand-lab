@@ -8,16 +8,13 @@ def evaluate_hand(starting_hand: list[str], land_count: int, tagged_cards) -> bo
     policies = TOMLFile("policies.toml").read()
 
     land_count_policy = policies["land_count"]
+    counter = 0
 
     if len(land_count_policy) > 0:
         # print("Found land count rules!")
         min_lands = land_count_policy["min_lands"]
         max_lands = land_count_policy["max_lands"]
 
-        # TODO: Go through the starting hand and find the tags for the cards.
-        # After that, check which ones have a land tag.
-
-        counter = 0
 
         for card in starting_hand:
             if card in tagged_cards:
@@ -25,13 +22,14 @@ def evaluate_hand(starting_hand: list[str], land_count: int, tagged_cards) -> bo
                     # print(f"{card} has the tag 'land'!")
                     counter += 1
 
+
         if not min_lands <= counter <= max_lands:
+            print(f"[bold red]Found {counter} lands in this starting hand.[/bold red]")
             return False
 
+    print(f"[bold green]Found {counter} lands in this starting hand.[/bold green]")
     return True
         
-
-
 
 def main():
 
@@ -80,10 +78,10 @@ def main():
     land_counter = 0
 
     for tagged_card in tagged_cards:
-        if len(tagged_cards[tagged_card]) == 0:
-            print(f"[bold red]!!! {tagged_card} has no tags !!![/bold red]")
-            new_tags = input("What tags should this card have? Separate the tags with commas.")
-            tagged_cards[tagged_card] = [new_tags]
+        # if len(tagged_cards[tagged_card]) == 0:
+        #     print(f"[bold red]!!! {tagged_card} has no tags !!![/bold red]")
+        #     new_tags = input("What tags should this card have? Separate the tags with commas.")
+        #     tagged_cards[tagged_card] = [new_tags]
 
 
         if "land" in tagged_cards[tagged_card]:
