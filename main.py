@@ -1,4 +1,5 @@
-import tomllib
+from rich import print
+from tomlkit.toml_file import TOMLFile
 
 def main():
 
@@ -25,18 +26,21 @@ def main():
 
     # Loading tag file
     card_tags = None
-    with open("test_card_tags.toml", "rb") as file:
-        card_tags_file = tomllib.load(file)
-        card_tags = card_tags_file["tags"]
 
-    land_counter: int = 0
+    tag_file = TOMLFile("test_card_tags.toml")
+    document = tag_file.read()
+    tags = document["tags"]
 
-    for tag in card_tags:
-        print(f"Card Name: {tag} Tags:{card_tags[tag]}")
+    land_counter = 0
 
-        if "land" in card_tags[tag]:
+    for tag in tags:
+        print(f"Card: {tag}, Tags: {tags[tag]}")
+
+        if len(tags[tag]) == 0:
+            print(f"[bold red]!!! {tag} has no tags!!![/bold red]")
+
+        if "land" in tags[tag]:
             land_counter += 1
-        #print(f"Card {tag.key} tagged with {tag.value}")
 
     print(f"====================")
     print(f"Land Count: {land_counter}")
@@ -48,3 +52,4 @@ main()
 # TODO: Add support for generating a new tag file if one doesn't exist.
 # TODO: Add logic that will remove the commander from the loaded deck.
 # TODO: Do a refactoring pass that will put things into functions.
+# TODO: Clean up variable names for card tagging. Right now tag is the name of the card.
