@@ -2,6 +2,7 @@ from rich import print
 from tomlkit.toml_file import TOMLFile
 from tomlkit import dumps, parse, table
 from deck import Deck
+import sys
 
 def evaluate_hand(starting_hand: list[str], land_count: int, tagged_cards) -> bool:
     policies = TOMLFile("policies.toml").read()
@@ -9,7 +10,7 @@ def evaluate_hand(starting_hand: list[str], land_count: int, tagged_cards) -> bo
     land_count_policy = policies["land_count"]
 
     if len(land_count_policy) > 0:
-        print("Found land count rules!")
+        # print("Found land count rules!")
         min_lands = land_count_policy["min_lands"]
         max_lands = land_count_policy["max_lands"]
 
@@ -21,7 +22,7 @@ def evaluate_hand(starting_hand: list[str], land_count: int, tagged_cards) -> bo
         for card in starting_hand:
             if card in tagged_cards:
                 if "land" in tagged_cards[card]:
-                    print(f"{card} has the tag 'land'!")
+                    # print(f"{card} has the tag 'land'!")
                     counter += 1
 
         if not min_lands <= counter <= max_lands:
@@ -98,20 +99,30 @@ def main():
     tag_file.write(document)     
 
     test_deck: Deck = Deck(commander, cards)
-    test_deck.shuffle()
-    hand_is_good = evaluate_hand(test_deck.get_starting_hand(), land_counter, tagged_cards) 
 
-    if hand_is_good:
-        print(f"This hand is good!")
-    else:
-        print(f"This hand is bad!") 
+    test_max: int = 100 # Default
+
+    if len(sys.argv) > 0:
+        test_max = int(sys.argv[1])
+
+    successes: int = 0
+
+    for i in range(0, test_max):
+        test_deck.shuffle()
+        if evaluate_hand(test_deck.get_starting_hand(), land_counter, tagged_cards):
+            successes += 1 
+
+    success_percentage = (float(successes) / float(test_max)) * 100
+
+    print(f"Over {test_max} starting hands, {success_percentage}% were good.")
 
 main()
 
 # MAIN TODO READ THIS FIRST: I'm getting bogged down by the IO edge cases. I need to get the actual hand evaluation working first.
 # That is the most important thing here, and will motivate me the most when I'm working on it.
-# TODO: Create a rule for 3-4 lands in a starting hand. Have the program check a deck's starting hand to see if it passes that rule check or not.
 
+# TODO: Finish tagging the card tags file.
+# TODO: Set up multiple rules.
 # TODO: Add support for comma-separated tags that are inputted.
 # TODO: Add support for generating a new tag file if one doesn't exist.
 # TODO: Do a refactoring pass that will put things into functions.

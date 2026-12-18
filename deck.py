@@ -11,7 +11,7 @@ class Deck:
 
         for i in range(0, 7):
             starting_hand.append(self.deck_list[i])
-            print(f"Adding {self.deck_list[i]} to starting hand.")
+            # print(f"Adding {self.deck_list[i]} to starting hand.")
 
         return starting_hand
 
