@@ -1,6 +1,5 @@
 [Commander]
 1 Jace, Multiverse Architect
-
 [Deck]
 1 Elspeth, Sun's Champion
 1 Shadow Summoning
