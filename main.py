@@ -34,10 +34,10 @@ def main():
     land_counter = 0
 
     for tag in tags:
-        print(f"Card: {tag}, Tags: {tags[tag]}")
+        #print(f"Card: {tag}, Tags: {tags[tag]}")
 
         if len(tags[tag]) == 0:
-            print(f"[bold red]!!! {tag} has no tags!!![/bold red]")
+            print(f"[bold red]!!! {tag} has no tags !!![/bold red]")
 
         if "land" in tags[tag]:
             land_counter += 1
