@@ -3,6 +3,35 @@ from tomlkit.toml_file import TOMLFile
 from tomlkit import dumps, parse, table
 from deck import Deck
 
+def evaluate_hand(starting_hand: list[str], land_count: int, tagged_cards) -> bool:
+    policies = TOMLFile("policies.toml").read()
+
+    land_count_policy = policies["land_count"]
+
+    if len(land_count_policy) > 0:
+        print("Found land count rules!")
+        min_lands = land_count_policy["min_lands"]
+        max_lands = land_count_policy["max_lands"]
+
+        # TODO: Go through the starting hand and find the tags for the cards.
+        # After that, check which ones have a land tag.
+
+        counter = 0
+
+        for card in starting_hand:
+            if card in tagged_cards:
+                if "land" in tagged_cards[card]:
+                    print(f"{card} has the tag 'land'!")
+                    counter += 1
+
+        if not min_lands <= counter <= max_lands:
+            return False
+
+    return True
+        
+
+
+
 def main():
 
     cards: list[str] = []
@@ -28,19 +57,15 @@ def main():
                 if isCommander:
                     commander = split_line[1]
                     isCommander = False
-                    print(f"Added {split_line[1]} as the commander.")
+                    # print(f"Added {split_line[1]} as the commander.")
                 else:
                     cards.append(split_line[1])
-                    print(f"+ Added {split_line[1]} to deck.")
+                    # print(f"+ Added {split_line[1]} to deck.")
 
 
 
     print(f"====================")
     print(f"Cards have been loaded. Total in deck: {len(cards)}")
-
-    test_deck: Deck = Deck(commander, cards)
-    test_deck.shuffle()
-    test_deck.get_starting_hand()
 
     # Loading tag file
     card_tags = None
@@ -48,6 +73,8 @@ def main():
     tag_file = TOMLFile("test_card_tags.toml")
     document = tag_file.read()
     tagged_cards = document["tags"]
+
+    policies = TOMLFile("policies.toml").read
 
     land_counter = 0
 
@@ -68,7 +95,16 @@ def main():
     #     print(f"Card: {i} Tags: {tagged_cards[i]}") 
 
     document["tags"] = tagged_cards
-    tag_file.write(document)       
+    tag_file.write(document)     
+
+    test_deck: Deck = Deck(commander, cards)
+    test_deck.shuffle()
+    hand_is_good = evaluate_hand(test_deck.get_starting_hand(), land_counter, tagged_cards) 
+
+    if hand_is_good:
+        print(f"This hand is good!")
+    else:
+        print(f"This hand is bad!") 
 
 main()
 
